@@ -3,22 +3,37 @@
   <header class="page-head">
     <p class="kicker">// projects</p>
     <h1 class="page-title">Side projects & experiments</h1>
-    <p class="page-lead">A few things I've built, maintained, or can't stop tinkering with. Most are small; all are useful to me.</p>
   </header>
 
   <div class="project-grid">
     {{- range hugo.Data.projects.projects }}
     <a href="{{ .url }}" target="_blank" rel="noreferrer" class="project-card">
-      <div class="project-card-head">
-        <h2><span class="link-step">{{ .name }}</span></h2>
-        <div class="project-card-side">
-          <span class="project-year">{{ .year }}</span>
-          {{ partial "icon.html" "arrow-out" }}
+      {{- with .icon }}
+      <img src="{{ . | relURL }}" alt="" width="80" height="80" loading="lazy" decoding="async" class="project-icon">
+      {{- end }}
+      <div class="project-card-body">
+        <div class="project-card-head">
+          <h2><span class="link-step">{{ .name }}</span></h2>
+          {{- if .popular }}
+          {{- /* star count fetched from the GitHub API at build time; badge renders without it if the call fails */}}
+          {{- $stars := 0 }}
+          {{- $repo := strings.TrimPrefix "https://github.com/" .url }}
+          {{- with try (resources.GetRemote (printf "https://api.github.com/repos/%s" $repo)) }}
+          {{- with .Value }}{{ $stars = (transform.Unmarshal .).stargazers_count }}{{ end }}
+          {{- end }}
+          {{- /* rounded down to hundreds ("100+") since the count only refreshes on rebuild */}}
+          {{- $rounded := mul (div (int $stars) 100) 100 }}
+          <span class="project-badge">{{ partial "icon.html" "github" }} popular{{ with $rounded }} <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7.3L12 17.8l-6.2 3.7 1.6-7.3L2 9.5l7.1-.6z"/></svg> {{ . }}+{{ end }}</span>
+          {{- end }}
+          <div class="project-card-side">
+            <span class="project-year">{{ .year }}</span>
+            {{ partial "icon.html" "arrow-out" }}
+          </div>
         </div>
-      </div>
-      <p class="project-description">{{ .description }}</p>
-      <div class="project-tags">
-        {{- range .tags }}<span>{{ . }}</span>{{ end }}
+        <p class="project-description">{{ .description }}</p>
+        <div class="project-tags">
+          {{- range .tags }}<span>{{ . }}</span>{{ end }}
+        </div>
       </div>
     </a>
     {{- end }}

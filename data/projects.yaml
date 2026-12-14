@@ -1,5 +1,32 @@
 projects:
+  - name: Bark Detector
+    icon: /img/projects/bark-detector.webp
+    year: '2026'
+    url: https://github.com/jozefcipa/bark-detector
+    description: >-
+      A Raspberry Pi Zero 2 W that listens to a live mic, detects dog barking
+      with the YAMNet audio model, switches a relay during barking episodes,
+      and logs everything to a web dashboard.
+    tags: [raspberry-pi, python, tflite, electronics]
+  - name: Claude Notch
+    icon: /img/projects/claude-notch.webp
+    year: '2026'
+    url: https://github.com/jozefcipa/claude-notch
+    description: >-
+      A macOS menu-bar app that shows what every Claude Code session is doing,
+      with a pulsing live-activity island around the notch.
+    tags: [macos, swift, swiftui, claude-code]
+  - name: Graviton
+    icon: /img/projects/graviton.webp
+    year: '2026'
+    url: https://github.com/jozefcipa/graviton
+    description: >-
+      A tilt-controlled NeoPixel ball: a LilyPad Arduino reads an
+      accelerometer and lights the LED on the lowest side of the ring,
+      inside a 3D-printed enclosure.
+    tags: [arduino, 3d-printing, electronics]
   - name: Claude Pet
+    icon: /img/projects/claude-pet.webp
     year: '2026'
     url: https://github.com/jozefcipa/claude-pet
     description: >-
@@ -7,6 +34,7 @@ projects:
       Claude Code is doing, driven by Claude Code hooks over Wi-Fi.
     tags: [esp32, c++, claude-code, electronics]
   - name: Wordiez
+    icon: /img/projects/wordiez.webp
     year: '2026'
     url: https://wordiez.io
     description: >-
@@ -14,6 +42,7 @@ projects:
       Collect words from real-world content you read and turn everyday browsing into language learning.
     tags: [web, react, typescript, ios]
   - name: rpi-ledctl
+    icon: /img/projects/rpi-ledctl.webp
     year: '2026'
     url: https://github.com/jozefcipa/rpi-ledctl
     description: >-
@@ -21,6 +50,7 @@ projects:
       to visually communicate various events back to its user.
     tags: [raspberry-pi, golang, electronics]
   - name: USB Button
+    icon: /img/projects/usb-button.webp
     year: '2026'
     url: https://github.com/jozefcipa/usb-button
     description: >-
@@ -29,14 +59,17 @@ projects:
       sends those events to a host application on your PC or Mac.
     tags: [raspberry-pi-pico, golang, electronics]
   - name: WiFi Clock
+    icon: /img/projects/wifi-clock.webp
     year: '2025'
     url: https://github.com/jozefcipa/wifi-clock
+    popular: true
     description: >-
       A simple clock powered by an ESP32, featuring an old-school VFD display
       for a retro aesthetic. Syncs time via the internet for accurate and
       reliable timekeeping without manual adjustments.
     tags: [esp32, c, electronics]
   - name: E-ink Weather 
+    icon: /img/projects/eink-weather.webp
     year: '2025'
     url: https://github.com/jozefcipa/eink-weather
     description: >-
@@ -45,14 +78,17 @@ projects:
       as a horizontally-oriented SVG dashboard.
     tags: [esp32, electronics]
   - name: Homekit Thermostat
+    icon: /img/projects/homekit-thermostat.webp
     year: '2025'
     url: https://github.com/jozefcipa/homekit-thermostat
+    popular: true
     description: >-
       A smart thermostat built on ESP32 with a touch screen, a GUI made with
       LVGL, Wi-Fi provisioning, NTP time and the HomeKit protocol to talk to
       the Apple Home app.
     tags: [esp32, c, homekit, lvgl]
   - name: Bluetooth Tank
+    icon: /img/projects/tank.webp
     year: '2024'
     url: https://github.com/jozefcipa/tank
     description: >-
@@ -60,14 +96,17 @@ projects:
       bluetooth module, so it can be controlled remotely via a web app.
     tags: [arduino, c++, bluetooth]
   - name: Novus
+    icon: /img/projects/novus.webp
     year: '2024'
     url: https://github.com/jozefcipa/novus
+    popular: true
     description: >-
       Streamlines managing of numerous localhost services by providing regular
       domain names instead. Built-in HTTPS support means all domains are
       secure by default.
     tags: [golang, nginx, cli]
   - name: Laundry Alert
+    icon: /img/projects/laundry-alert.webp
     year: '2024'
     url: https://github.com/jozefcipa/laundry-alert
     description: >-
@@ -75,6 +114,7 @@ projects:
       notification when the washing cycle ends.
     tags: [nodejs, arduino, iot]
   - name: parallel-worker
+    icon: /img/projects/parallel-worker.webp
     year: '2020'
     url: https://github.com/jozefcipa/parallel-worker
     description: >-
@@ -83,6 +123,7 @@ projects:
       duplicate-processing worries.
     tags: [nodejs]
   - name: My bus stop
+    icon: /img/projects/mojazastavka-ios.webp
     year: '2017'
     url: https://github.com/jozefcipa/mojazastavka_ios
     description: >-
