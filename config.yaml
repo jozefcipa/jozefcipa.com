@@ -32,7 +32,7 @@ markup:
   highlight:
     noClasses: false # styled by the theme's chroma palette in css/main.css
 params:
-  description: a software engineer and IoT enthusiast
+  description: software engineer focused on backend systems
   avatar: /assets/me-pixel.jpg
   images: # site-wide og:image fallback, used when a page has no cover of its own
     - /og-cover.png
